@@ -1,0 +1,69 @@
+@import "tailwindcss";
+
+/* ===== Base layer ===== */
+@layer base {
+    :root {
+        font-family: "Basis Grotesque Pro", sans-serif;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+
+        color-scheme: light dark;
+        color: #060E1E;
+        background-color: #FFFFFF;
+
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+        margin: 0;
+        display: flex;
+        place-items: center;
+        min-width: 320px;
+        min-height: 100vh;
+    }
+
+    h3 {
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+    }
+}
+
+/* ===== Fonts ===== */
+@font-face {
+    font-family: 'Basis Grotesque Pro';
+    src: url('../assets/fonts/BasisGrotesquePro-Regular.eot');
+    src: local('Basis Grotesque Pro Regular'), local('BasisGrotesquePro-Regular'),
+    url('../assets/fonts/BasisGrotesquePro-Regular.eot?#iefix') format('embedded-opentype'),
+    url('../assets/fonts/BasisGrotesquePro-Regular.woff2') format('woff2'),
+    url('../assets/fonts/BasisGrotesquePro-Regular.woff') format('woff'),
+    url('../assets/fonts/BasisGrotesquePro-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Basis Grotesque Pro';
+    src: url('../assets/fonts/BasisGrotesquePro-Medium.eot');
+    src: local('Basis Grotesque Pro Medium'), local('BasisGrotesquePro-Medium'),
+    url('../assets/fonts/BasisGrotesquePro-Medium.eot?#iefix') format('embedded-opentype'),
+    url('../assets/fonts/BasisGrotesquePro-Medium.woff2') format('woff2'),
+    url('../assets/fonts/BasisGrotesquePro-Medium.woff') format('woff'),
+    url('../assets/fonts/BasisGrotesquePro-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ===== Custom utilities ===== */
+@layer utilities {
+    .container-app {
+        container-type: inline-size;
+        container-name: app;
+    }
+}
