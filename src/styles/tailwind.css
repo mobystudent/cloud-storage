@@ -3,14 +3,17 @@
 /* ===== Base layer ===== */
 @layer base {
     :root {
+        --color-light-gray-50: #F6F8FA;
+        --color-light-gray-900: #060E1E;
+        --color-light-gray-200: #D3D8DC;
+
         font-family: "Basis Grotesque Pro", sans-serif;
         font-size: 14px;
         line-height: 20px;
         font-weight: 400;
 
-        color-scheme: light dark;
-        color: #060E1E;
-        background-color: #FFFFFF;
+        color: var(--color-light-gray-900);
+        background-color: white;
 
         font-synthesis: none;
         text-rendering: optimizeLegibility;
@@ -26,10 +29,8 @@
         min-height: 100vh;
     }
 
-    h3 {
-        font-size: 14px;
-        line-height: 20px;
-        font-weight: 400;
+    #root {
+        width: 100%;
     }
 }
 
@@ -65,5 +66,19 @@
     .container-app {
         container-type: inline-size;
         container-name: app;
+    }
+
+    @container app (max-width: 500px) {
+        .storage {
+            padding-inline: 15px;
+        }
+
+        .providers-list {
+            grid-template-columns: 1fr;
+        }
+
+        .buttons {
+            justify-content: center;
+        }
     }
 }

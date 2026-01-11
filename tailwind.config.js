@@ -4,6 +4,12 @@ export default {
         './src/**/*.{js,ts,jsx,tsx}',
     ],
     theme: {
-        extend: {},
+        extend: {
+            colors: {
+                'light-gray-50': 'rgb(var(--color-light-gray-50) / <alpha-value>)',
+                'light-gray-200': 'rgb(var(--color-light-gray-200) / <alpha-value>)',
+                'light-gray-900': 'rgb(var(--color-light-gray-900) / <alpha-value>)',
+            },
+        },
     },
 }
