@@ -1,4 +1,5 @@
 export type ProviderId = 'aws' | 'gcp'
+export type FieldType = 'text' | 'password' | 'select'
 
 export interface Provider {
   id: ProviderId
@@ -12,9 +13,16 @@ export type FieldName =
     | 'accessKeyId'
     | 'secretAccessKey'
 
+export interface SelectOption {
+  value: string
+  label: string
+}
+
 export interface ProviderField {
   name: FieldName
   label: string
+  type: FieldType
+  options?: SelectOption[]
   required?: boolean
   frontendValidate?: (value: string) => string | null
   backendValidate?: (value: string) => Promise<string | null>

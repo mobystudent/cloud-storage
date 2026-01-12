@@ -11,6 +11,7 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       {
         name: 'bucketName',
         label: 'Bucket Name',
+        type: 'text',
         required: true,
         frontendValidate: (value) => (
           !value ? 'Bucket Name is required'
@@ -22,21 +23,30 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         )
       },
       {
+        name: 'regionName',
+        label: 'Region Name',
+        type: 'select',
+        options: [
+          { value: 'us-west-oregon', label: 'US West (Oregon)' },
+          { value: 'us-north-chicago', label: 'US North (Chicago)' },
+          { value: 'us-east-richmond', label: 'US East (Richmond)' },
+          { value: 'us-south-texas', label: 'US South (Texas)' }
+        ],
+        frontendValidate: (value) => !value ? 'Region Name is required' : null
+      },
+      {
         name: 'accessKeyId',
         label: 'Access Key ID',
+        type: 'text',
         required: true,
         frontendValidate: (value) => !value ? 'Access Key ID is required' : null
       },
       {
         name: 'secretAccessKey',
         label: 'Secret Access Key',
+        type: 'password',
         required: true,
         frontendValidate: (value) => !value ? 'Secret Access Key is required' : null
-      },
-      {
-        name: 'regionName',
-        label: 'Region Name',
-        frontendValidate: (value) => !value ? 'Region Name is required' : null
       },
     ],
     buildDestination: (values) => ({
@@ -53,6 +63,7 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       {
         name: 'bucketName',
         label: 'Bucket Name',
+        type: 'text',
         required: true,
         frontendValidate: (value) => (
             !value ? 'Bucket Name is required'
@@ -66,12 +77,14 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       {
         name: 'accessKeyId',
         label: 'Access Key ID',
+        type: 'text',
         required: true,
         frontendValidate: (value) => !value ? 'Access Key ID is required' : null
       },
       {
         name: 'secretAccessKey',
         label: 'Secret Access Key',
+        type: 'password',
         required: true,
         frontendValidate: (value) => !value ? 'Secret Access Key is required' : null
       },
