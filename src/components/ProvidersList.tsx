@@ -1,9 +1,9 @@
-import type { Provider } from '../types/provider'
-import aws from '../assets/images/providers/aws.png'
-import googleCloud from '../assets/images/providers/google-cloud.png'
+import type { Provider, ProviderId } from '../types/provider'
+import aws from '../assets/images/providers/aws@2x.png'
+import googleCloud from '../assets/images/providers/google-cloud@2x.png'
 
 interface ProvidersListProps {
-  onSelect: (provider: Provider) => void
+  onSelect: (providerId: ProviderId) => void
 }
 
 export function ProvidersList({ onSelect }: ProvidersListProps) {
@@ -14,7 +14,7 @@ export function ProvidersList({ onSelect }: ProvidersListProps) {
       image: aws
     },
     {
-      id: 'googleCloud',
+      id: 'gcp',
       title: 'Google Cloud',
       image: googleCloud
     }
@@ -26,11 +26,13 @@ export function ProvidersList({ onSelect }: ProvidersListProps) {
         providersData.map(provider => (
           <button
               key={ provider.id }
-              className="flex flex-1 gap-x-2 p-3 rounded-md border-none bg-[var(--color-light-gray-50)] cursor-pointer transition-colors duration-250 ease-in-out hover:bg-[var(--color-light-gray-200)]"
+              className="flex flex-1 items-center gap-x-2 p-3 rounded-md border-none bg-[var(--color-light-gray-50)] cursor-pointer transition-colors duration-250 ease-in-out hover:bg-[var(--color-light-gray-200)]"
               type="button"
-              onClick={ () => onSelect(provider) }
+              onClick={ () => onSelect( provider.id ) }
           >
-            <img className="w-5 h-5 inline-flex place-center" src={ provider.image } alt={ provider.title } />
+            <picture className="w-5 h-5 inline-flex items-center justify-center">
+              <img className="max-w-4.5" src={ provider.image } alt={ provider.title } />
+            </picture>
             <span>{ provider.title }</span>
           </button>
         ))

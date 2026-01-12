@@ -4,8 +4,13 @@
 @layer base {
     :root {
         --color-light-gray-50: #F6F8FA;
-        --color-light-gray-900: #060E1E;
+        --color-light-gray-100: #F1F4F7;
         --color-light-gray-200: #D3D8DC;
+        --color-light-gray-500: #818B95;
+        --color-light-gray-900: #060E1E;
+        --color-light-primary-200: #316FEA;
+
+        --color-light-primary-200-op-20: #316FEA33;
 
         font-family: "Basis Grotesque Pro", sans-serif;
         font-size: 14px;
@@ -82,3 +87,5 @@
         }
     }
 }
+
+/* ===== Custom Select ===== */

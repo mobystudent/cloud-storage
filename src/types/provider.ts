@@ -1,5 +1,7 @@
+export type ProviderId = 'aws' | 'gcp'
+
 export interface Provider {
-  id: string
+  id: ProviderId
   title: string
   image: string
 }
