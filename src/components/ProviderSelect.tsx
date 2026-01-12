@@ -11,7 +11,7 @@ type ProviderOption = {
 }
 
 const selectClassNames = {
-  control: ({ isFocused }: any) => `flex min-h-[36px] rounded-lg border p-1.5 bg-white cursor-pointer
+  control: ({ isFocused }: any) => `flex min-h-[36px] rounded-md border p-1.5 bg-white cursor-pointer
     ${ isFocused ? 'border-[var(--color-light-primary-200)] ring-1 ring-[var(--color-light-primary-200-op-20)]' : 'border-[var(--color-light-gray-200)]' }`,
   menu: () => 'mt-1 rounded-[10px] p-2 bg-white max-h-[360px] shadow-[0_14px_34px_-6px_rgba(6,14,30,0.25),0_-2px_14px_-4px_rgba(6,14,30,0.08)]',
   menuList: () => 'flex flex-col gap-[1px]',
