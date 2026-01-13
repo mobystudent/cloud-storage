@@ -29,8 +29,18 @@ export interface ProviderField {
 
 export type BackendErrors = Partial<Record<FieldName, string>>
 
+export interface DestinationConfig {
+  destination: {
+    url: string
+    key: string
+    secret: string
+    permissions: string
+    storage_class?: string
+  }
+}
+
 export interface ProviderConfig extends Provider {
   fields: ProviderField[]
   backendValidate?: (values: Partial<Record<FieldName, string>>) => Promise<BackendErrors | null>
-  buildDestination: (values: Partial<Record<FieldName, string>>) => unknown
+  buildDestination: (values: Partial<Record<FieldName, string>>) => DestinationConfig
 }

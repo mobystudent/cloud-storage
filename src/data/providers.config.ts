@@ -53,13 +53,23 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       return null
     },
     buildDestination: (values) => {
-      console.log(values)
-      const path = values.path?.replace(/^\/+/, '');
+      const {
+        bucketName,
+        regionName,
+        path,
+        accessKeyId,
+        secretAccessKey,
+      } = values
+      const validPath = path?.replace(/^\/+/, '');
 
       return {
-        url: `s3://s3.${ values.regionName }.amazonaws.com/${ values.bucketName }${path ? '/' + path : ''}`,
-        key: values.accessKeyId,
-        secret: values.secretAccessKey,
+        destination: {
+          url: `s3://s3.${ regionName }.amazonaws.com/${ bucketName }${ validPath ? '/' + validPath : '' }`,
+          key: accessKeyId,
+          secret: secretAccessKey,
+          permissions: 'public-read',
+          storage_class: 'REDUCED_REDUNDANCY',
+        },
       }
     }
   },
@@ -93,11 +103,23 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       }
       return null;
     },
-    buildDestination: (values) => ({
-      provider: 'gcp',
-      bucket: values.bucketName,
-      key: values.accessKeyId,
-      secret: values.secretAccessKey,
-    }),
+    buildDestination: (values) => {
+      const {
+        bucketName,
+        path,
+        accessKeyId,
+        secretAccessKey,
+      } = values
+      const validPath = path?.replace(/^\/+/, '');
+
+      return {
+        destination: {
+          url: `s3://storage.googleapis.com/${ bucketName }${ validPath ? '/' + validPath : '' }`,
+          key: accessKeyId,
+          secret: secretAccessKey,
+          permissions: 'permissions',
+        },
+      }
+    }
   },
 }

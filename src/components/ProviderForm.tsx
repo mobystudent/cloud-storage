@@ -4,7 +4,7 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { providerSchema } from "../schemas/providerSchema";
 import type { ProviderFormType } from "../schemas/providerSchema";
 import { Field } from './Field';
-import type { ProviderConfig, FieldName, SelectOption } from '../types/provider';
+import type { ProviderConfig, FieldName, SelectOption, DestinationConfig } from '../types/provider';
 
 export type FormValues = Partial<Record<FieldName, string>>
 export interface ProviderFormHandle {
@@ -13,7 +13,7 @@ export interface ProviderFormHandle {
 
 interface ProviderFormProps {
   provider: ProviderConfig
-  onSubmitFormData?: (values: FormValues) => Promise<any>
+  onSubmitFormData?: (values: FormValues) => Promise<DestinationConfig>
 }
 
 export const ProviderForm = forwardRef<ProviderFormHandle, ProviderFormProps>(
@@ -37,7 +37,7 @@ export const ProviderForm = forwardRef<ProviderFormHandle, ProviderFormProps>(
       },
     })
 
-    async function submit(validValues: ProviderFormType) {
+    async function submit(validValues: FormValues) {
       if (!onSubmitFormData) return;
 
       const backendErrors = await provider.backendValidate?.(validValues);
