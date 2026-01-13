@@ -61,10 +61,11 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         secretAccessKey,
       } = values
       const validPath = path?.replace(/^\/+/, '');
+      const validBucketName = bucketName?.toLowerCase();
 
       return {
         destination: {
-          url: `s3://s3.${ regionName }.amazonaws.com/${ bucketName }${ validPath ? '/' + validPath : '' }`,
+          url: `s3://s3.${ regionName }.amazonaws.com/${ validBucketName }${ validPath ? '/' + validPath : '' }`,
           key: accessKeyId,
           secret: secretAccessKey,
           permissions: 'public-read',
@@ -111,10 +112,11 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         secretAccessKey,
       } = values
       const validPath = path?.replace(/^\/+/, '');
+      const validBucketName = bucketName?.toLowerCase();
 
       return {
         destination: {
-          url: `s3://storage.googleapis.com/${ bucketName }${ validPath ? '/' + validPath : '' }`,
+          url: `s3://storage.googleapis.com/${ validBucketName }${ validPath ? '/' + validPath : '' }`,
           key: accessKeyId,
           secret: secretAccessKey,
           permissions: 'permissions',

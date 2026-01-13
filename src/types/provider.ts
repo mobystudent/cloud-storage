@@ -42,5 +42,5 @@ export interface DestinationConfig {
 export interface ProviderConfig extends Provider {
   fields: ProviderField[]
   backendValidate?: (values: Partial<Record<FieldName, string>>) => Promise<BackendErrors | null>
-  buildDestination: (values: Partial<Record<FieldName, string>>) => DestinationConfig
+  buildDestination: (values: Record<FieldName, string>) => DestinationConfig
 }
