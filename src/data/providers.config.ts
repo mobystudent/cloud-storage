@@ -1,6 +1,6 @@
-import type { ProviderConfig, ProviderId } from './types/provider'
-import aws from './assets/images/providers/aws@2x.png'
-import googleCloud from './assets/images/providers/google-cloud@2x.png'
+import type { ProviderConfig, ProviderId } from '../types/provider'
+import aws from '../assets/images/providers/aws@2x.png'
+import googleCloud from '../assets/images/providers/google-cloud@2x.png'
 
 export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
   aws: {

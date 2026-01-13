@@ -4,6 +4,7 @@ import type { ClassNamesConfig } from 'react-select'
 import type { SelectOption } from '../types/provider'
 
 interface FieldProps {
+  name: string
   label: string
   value: string
   error?: string
@@ -26,6 +27,7 @@ const selectClassNames: ClassNamesConfig<SelectOption, false> = {
 }
 
 export function Field({
+    name,
     label,
     value,
     error,
@@ -38,7 +40,7 @@ export function Field({
   const selectedOption = options.find((option) => option.value === value) ?? null
 
   return (
-    <div className={ `relative flex flex-col gap-y-2 ${ provider === 'gcp' ? 'col-span-2' : '' }` }>
+    <div className={ `relative flex flex-col gap-y-2 ${ provider === 'gcp' && name === 'bucketName' ? 'col-span-2' : '' }` }>
       <label className="font-medium text-[var(--color-light-gray-900)]">{ label }</label>
       {
         type !== 'select' ? (

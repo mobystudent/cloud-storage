@@ -1,8 +1,7 @@
 import Select, { components } from 'react-select';
 import type { SingleValue, OptionProps, SingleValueProps, ClassNamesConfig } from 'react-select';
-import type { Provider, ProviderId } from '../types/provider'
-import aws from '../assets/images/providers/aws@2x.png'
-import googleCloud from '../assets/images/providers/google-cloud@2x.png'
+import type { ProviderId } from '../types/provider'
+import { PROVIDER_CONFIGS } from '../data/providers.config'
 
 type ProviderOption = {
   value: ProviderId
@@ -21,20 +20,7 @@ const selectClassNames: ClassNamesConfig<ProviderOption, false> = {
   dropdownIndicator: () => 'text-[var(--color-light-gray-500)] hover:text-[var(--color-light-gray-200)] cursor-pointer'
 }
 
-const providersData: Provider[] = [
-  {
-    id: 'aws',
-    title: 'AWS',
-    image: aws
-  },
-  {
-    id: 'gcp',
-    title: 'Google Cloud',
-    image: googleCloud
-  }
-];
-
-const options: ProviderOption[] = providersData.map((provider) => ({
+const options: ProviderOption[] = Object.values(PROVIDER_CONFIGS).map((provider) => ({
   value: provider.id,
   label: provider.title,
   image: provider.image
