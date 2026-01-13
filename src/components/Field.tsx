@@ -72,6 +72,11 @@ export function Field({
                 </button>
               )
             }
+            {
+              error && (
+                <span className="absolute -bottom-4 text-xs text-red-500 -mt-2">{ error }</span>
+              )
+            }
           </div>
         ) : (
           <Select
@@ -84,9 +89,6 @@ export function Field({
           />
         )
       }
-      { error && (
-        <span className="text-xs text-red-500 -mt-2">{ error }</span>
-      )}
     </div>
   )
 }
