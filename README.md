@@ -1,73 +1,130 @@
-# React + TypeScript + Vite
+# Cloud Storage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**Cloud Storage** — is a React-based application for configuring third-party cloud storage providers (such as AWS S3 and Google Cloud Storage) and generating a destination JSON based on user input.
 
-Currently, two official plugins are available:
+This project was implemented as part of the test assignment **“Front-End Test: S3 Destination Builder (Cloud Storage)”**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 🔹 Cloud storage provider selection (AWS / GCP)
+- 🔹 Dynamic provider configuration form
+- 🔹 Config-driven architecture (easy to add new providers)
+- 🔹 Form validation:
+    - frontend validation (Zod)
+    - mocked backend validation
+- 🔹 Destination JSON generation according to documentation
+- 🔹 Responsive layout (reacts to available container width, not only viewport)
+- 🔹 Destination JSON preview in the UI
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🧱 Tech Stack
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React 19**
+- **TypeScript**
+- **Vite**
+- **React Hook Form**
+- **Zod**
+- **Tailwind CSS**
+- **ESLint + Prettier**
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🚀 Getting Started
+
+### Prerequisites
+
+- **Node.js** `>= 20.19.6`
+- **npm**
+
+### Installation
+
+```bash
+npm install
+```
+---
+
+## Project Compiler
+
+```bash
+npm run dev
+```
+Run in development mode
+
+After that, the application will be available at:
+http://localhost:5173
+
+### Production build
+```bash
+npm run build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🖥️ Application Flow
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Screen 1 — Provider Selection
+
+- 🔹 The user selects a cloud storage provider (AWS or GCP)
+- 🔹 The architecture allows easy extension with additional providers
+
+### Screen 2 — Provider Configuration Form
+
+- 🔹 The first field is a Select used to choose the provider
+- 🔹 Other fields are rendered dynamically based on the selected provider
+- 🔹 Provider selection behavior is consistent when:
+    - 🔹 the provider was chosen on Screen 1
+    - 🔹 the user clicks Cancel and returns to Screen 1
+    - 🔹 the provider is changed via the Select on Screen 2
+
+---
+
+## 🧪 Validation Logic
+
+### Frontend validation
+
+Implemented using Zod together with react-hook-form.
+
+---
+
+## 📚 References
+
+AWS Storage Docs
+https://docs.qencode.com/tutorials/media-storage/third-party-storage/aws/
+
+GCP Storage Docs
+https://docs.qencode.com/tutorials/media-storage/third-party-storage/gcp/
+
+Figma Design
+https://www.figma.com/design/As89xZxVWDEjXffNRFkXZr/Test-Assignment
+
+---
+
+## AWS Example
+
+```json
+{
+  "destination": {
+    "url": "s3://s3.us-west-oregon.amazonaws.com/bingo",
+    "key": "45th8i",
+    "secret": "slavT56&",
+    "permissions": "public-read",
+    "storage_class": "REDUCED_REDUNDANCY"
+  }
+}
+```
+## GCP Example
+
+```json
+{
+  "destination": {
+    "url": "s3://storage.googleapis.com/volvo",
+    "key": "er677v",
+    "secret": "vlab45F$",
+    "permissions": "permissions"
+  }
+}
 ```
