@@ -12,15 +12,7 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         name: 'bucketName',
         label: 'Bucket Name',
         type: 'text',
-        required: true,
-        frontendValidate: (value) => (
-          !value ? 'Bucket Name is required'
-            : value.includes('a') ? 'Bucket name must not contain "a"' : null
-        ),
-        backendValidate: async (value) => (
-          !value ? 'Bucket Name is required'
-            : value.includes('b') ? 'Bucket name must not contain "b" (server)' : null
-        )
+        required: true
       },
       {
         name: 'regionName',
@@ -31,29 +23,45 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
           { value: 'us-north-chicago', label: 'US North (Chicago)' },
           { value: 'us-east-richmond', label: 'US East (Richmond)' },
           { value: 'us-south-texas', label: 'US South (Texas)' }
-        ],
-        frontendValidate: (value) => !value ? 'Region Name is required' : null
+        ]
+      },
+      {
+        name: 'path',
+        label: 'Path',
+        type: 'text'
       },
       {
         name: 'accessKeyId',
         label: 'Access Key ID',
         type: 'text',
-        required: true,
-        frontendValidate: (value) => !value ? 'Access Key ID is required' : null
+        required: true
       },
       {
         name: 'secretAccessKey',
         label: 'Secret Access Key',
         type: 'password',
-        required: true,
-        frontendValidate: (value) => !value ? 'Secret Access Key is required' : null
+        required: true
       },
     ],
-    buildDestination: (values) => ({
-      provider: 'aws',
-      bucket: values.bucketName,
-      region: values.regionName
-    })
+    async backendValidate(values) {
+      if (values.bucketName?.includes('b')) {
+        return { bucketName: 'Bucket name must not contain "b" (server)' }
+      }
+      if (values.bucketName === 'error') {
+        return { bucketName: 'Backend error simulation' }
+      }
+      return null
+    },
+    buildDestination: (values) => {
+      console.log(values)
+      const path = values.path?.replace(/^\/+/, '');
+
+      return {
+        url: `s3://s3.${ values.regionName }.amazonaws.com/${ values.bucketName }${path ? '/' + path : ''}`,
+        key: values.accessKeyId,
+        secret: values.secretAccessKey,
+      }
+    }
   },
   gcp: {
     id: 'gcp',
@@ -65,33 +73,31 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         label: 'Bucket Name',
         type: 'text',
         required: true,
-        frontendValidate: (value) => (
-            !value ? 'Bucket Name is required'
-                : value.includes('a') ? 'Bucket name must not contain "a"' : null
-        ),
-        backendValidate: async (value) => (
-            !value ? 'Bucket Name is required'
-                : value.includes('b') ? 'Bucket name must not contain "b" (server)' : null
-        )
       },
       {
         name: 'accessKeyId',
         label: 'Access Key ID',
         type: 'text',
-        required: true,
-        frontendValidate: (value) => !value ? 'Access Key ID is required' : null
+        required: true
       },
       {
         name: 'secretAccessKey',
         label: 'Secret Access Key',
         type: 'password',
-        required: true,
-        frontendValidate: (value) => !value ? 'Secret Access Key is required' : null
+        required: true
       },
     ],
-    buildDestination: values => ({
+    async backendValidate(values) {
+      if (values.bucketName === 'error') {
+        return { bucketName: 'Backend error simulation' }
+      }
+      return null;
+    },
+    buildDestination: (values) => ({
       provider: 'gcp',
-      bucket: values.bucketName
-    })
+      bucket: values.bucketName,
+      key: values.accessKeyId,
+      secret: values.secretAccessKey,
+    }),
   },
 }

@@ -1,10 +1,12 @@
-import { useState, forwardRef, useImperativeHandle } from 'react'
-import { Field } from './Field'
-import type { ProviderConfig, FieldName, SelectOption } from '../types/provider'
+import { forwardRef, useImperativeHandle } from 'react';
+import { useForm, Controller } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod'
+import { providerSchema } from "../schemas/providerSchema";
+import type { ProviderFormType } from "../schemas/providerSchema";
+import { Field } from './Field';
+import type { ProviderConfig, FieldName, SelectOption } from '../types/provider';
 
-export type FormValues = Record<FieldName, string>
-export type FormErrors = Partial<Record<FieldName, string>>
-
+export type FormValues = Partial<Record<FieldName, string>>
 export interface ProviderFormHandle {
   submit: () => Promise<void>
 }
@@ -14,95 +16,96 @@ interface ProviderFormProps {
   onSubmitFormData?: (values: FormValues) => Promise<any>
 }
 
-function getInitialValues(provider: ProviderConfig): FormValues {
-  const values: FormValues = {
-    bucketName: '',
-    regionName: '',
-    accessKeyId: '',
-    secretAccessKey: '',
-  }
-
-  const regionField = provider.fields.find((field) => field.name === 'regionName' );
-
-  if (regionField?.options?.length) {
-    values.regionName = regionField.options[0].value;
-  }
-
-  return values;
-}
-
 export const ProviderForm = forwardRef<ProviderFormHandle, ProviderFormProps>(
   ({ provider, onSubmitFormData }, ref) => {
-    const [values, setValues] = useState<FormValues>( () => getInitialValues(provider) );
-    const [errors, setErrors] = useState<FormErrors>({});
+    const {
+      handleSubmit,
+      setError,
+      clearErrors,
+      control,
+      formState: { errors }
+    } = useForm<ProviderFormType>({
+      resolver: zodResolver(providerSchema),
+      mode: 'onTouched',
+      shouldUnregister: false,
+      defaultValues: {
+        bucketName: '',
+        regionName: provider.fields.find((field) => field.name === 'regionName' )?.options?.[0]?.value ?? '',
+        path: '',
+        accessKeyId: '',
+        secretAccessKey: '',
+      },
+    })
 
-    function handleChange(name: keyof FormValues, value: string) {
-      setValues((restValues) => ({...restValues, [name]: value}));
-      setErrors((restErrors) => ({...restErrors, [name]: ''}));
-    }
-
-    async function submit() {
+    async function submit(validValues: ProviderFormType) {
       if (!onSubmitFormData) return;
 
-      const newErrors: Record<string, string> = {}
+      const backendErrors = await provider.backendValidate?.(validValues);
 
-      provider.fields.forEach((field) => {
-        if (field.frontendValidate) {
-          const err = field.frontendValidate(values[field.name] ?? '');
-
-          if (err) newErrors[field.name] = err;
-        }
-      })
-
-      if (Object.keys(newErrors).length) {
-        setErrors(newErrors);
-
-        return;
+      if (backendErrors) {
+        Object.entries(backendErrors).forEach(([field, message]) => {
+          setError(field as FieldName, { message })
+        })
+        return
       }
 
-      for (const field of provider.fields) {
-        if (field.backendValidate) {
-          const err = await field.backendValidate(values[field.name] ?? '')
-          if (err) {
-            setErrors({ [field.name]: err });
-
-            return;
-          }
-        }
-      }
-
-      await onSubmitFormData(values);
+      await onSubmitFormData(validValues);
     }
 
-    useImperativeHandle(ref, () => ({ submit }));
+    useImperativeHandle(ref, () => ({
+      submit: handleSubmit(submit)
+    }));
 
     return (
-      <>
-        <div className="grid grid-cols-2 gap-x-2.5 gap-y-5 @max-[500px]:grid-cols-1 @max-[500px]:gap-1">
-          {
-            provider.fields.map((field) => (
-              <Field
-                key={ field.name }
-                name={ field.name }
-                label={ field.label }
-                type={ field.type }
-                value={ values[field.name] ?? '' }
-                error={ errors[field.name] }
-                onChange={ (value) => handleChange(field.name, value) }
-                options={
-                  field.type === 'select' && field.options
-                    ? field.options.map((option: SelectOption) => ({
-                      value: option.value ?? option,
-                      label: option.label ?? option
-                    }))
-                    : undefined
-                }
-                provider={ provider.id }
-              />
-            ))
-          }
-        </div>
-      </>
+        <>
+          <form
+              className="grid grid-cols-2 gap-x-2.5 gap-y-5 @max-[500px]:grid-cols-1 @max-[500px]:gap-1"
+              onSubmit={ handleSubmit(submit) }
+          >
+            {
+              provider.fields.map((field) => {
+                return (
+                  <Controller
+                      name={ field.name }
+                      key={ field.name }
+                      control={ control }
+                      render={ ({ field: renderField }) => (
+                        <Field
+                            { ...renderField }
+                            name={ field.name }
+                            label={ field.label }
+                            type={ field.type }
+                            error={
+                              field.name !== 'path' && field.name !== 'regionName'
+                                  ? errors[field.name]?.message
+                                  : undefined
+                            }
+                            onChange={
+                              (value) => {
+                                clearErrors(renderField.name)
+                                renderField.onChange(value)
+                              }
+                            }
+                            onBlur={
+                              () => { renderField.onBlur() }
+                            }
+                            options={
+                              field.type === 'select' && field.options
+                                  ? field.options.map((option: SelectOption) => ({
+                                    value: option.value ?? option,
+                                    label: option.label ?? option
+                                  }))
+                                  : undefined
+                            }
+                            provider={ provider.id }
+                        />
+                      )}
+                  />
+                )
+              })
+            }
+          </form>
+        </>
     )
   }
 )

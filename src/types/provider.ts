@@ -10,6 +10,7 @@ export interface Provider {
 export type FieldName =
     | 'bucketName'
     | 'regionName'
+    | 'path'
     | 'accessKeyId'
     | 'secretAccessKey'
 
@@ -24,11 +25,12 @@ export interface ProviderField {
   type: FieldType
   options?: SelectOption[]
   required?: boolean
-  frontendValidate?: (value: string) => string | null
-  backendValidate?: (value: string) => Promise<string | null>
 }
+
+export type BackendErrors = Partial<Record<FieldName, string>>
 
 export interface ProviderConfig extends Provider {
   fields: ProviderField[]
-  buildDestination: (values: Record<FieldName, string>) => unknown
+  backendValidate?: (values: Partial<Record<FieldName, string>>) => Promise<BackendErrors | null>
+  buildDestination: (values: Partial<Record<FieldName, string>>) => unknown
 }

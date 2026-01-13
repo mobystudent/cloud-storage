@@ -1,17 +1,18 @@
 import { useState } from 'react';
 import Select from 'react-select';
 import type { ClassNamesConfig } from 'react-select'
-import type { SelectOption } from '../types/provider'
+import type { SelectOption, FieldType, ProviderId, FieldName } from '../types/provider'
 
 interface FieldProps {
-  name: string
+  name: FieldName
   label: string
-  value: string
+  value?: string
   error?: string
+  onBlur: () => void
   onChange: (value: string) => void
-  type: string
+  type: FieldType
   options?: SelectOption[]
-  provider?: string
+  provider?: ProviderId
 }
 
 const selectClassNames: ClassNamesConfig<SelectOption, false> = {
@@ -31,24 +32,30 @@ export function Field({
     label,
     value,
     error,
+    onBlur,
     onChange,
     type,
     options = [],
     provider
   }: FieldProps) {
   const [ showPassword, setShowPassword ] = useState(false);
-  const selectedOption = options.find((option) => option.value === value) ?? null
+  const selectedOption = options.find((option) => option.value === value) ?? null;
 
   return (
-    <div className={ `flex flex-col gap-y-2 ${ provider === 'gcp' && name === 'bucketName' ? 'col-span-2' : '' }` }>
+    <div
+      className={ `flex flex-col gap-y-2
+      ${ provider === 'gcp' && name === 'bucketName' ? 'col-span-2' : '' }
+      ${ name === 'path' ? 'hidden' : '' }` }
+    >
       <label className="font-medium text-[var(--color-light-gray-900)]">{ label }</label>
       {
         type !== 'select' ? (
           <div className="relative flex flex-1">
             <input
               type={ type === 'password' && showPassword ? 'text' : type }
-              value={ value }
+              value={ value ?? '' }
               onChange={ (e) => onChange(e.target.value) }
+              onBlur={ onBlur }
               className={`flex-1 border rounded-md py-2 bg-white cursor-pointer
                 ${ error ? 'border-red-500' : 'border-[var(--color-light-gray-200)]' }
                 ${ type === 'password' ? 'ps-2 pe-8' : 'px-3' }
@@ -74,7 +81,7 @@ export function Field({
             }
             {
               error && (
-                <span className="absolute -bottom-4 text-xs text-red-500 -mt-2">{ error }</span>
+                <span className="absolute top-11 text-xs text-red-500">{ error }</span>
               )
             }
           </div>
@@ -82,7 +89,7 @@ export function Field({
           <Select
             unstyled
             value={ selectedOption }
-            onChange={ (option) => onChange(option?.value ?? '') }
+            onChange={ (option) => onChange(option!.value) }
             options={ options }
             classNames={ selectClassNames }
             isSearchable={ false }
