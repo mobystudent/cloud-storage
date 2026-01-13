@@ -3,7 +3,7 @@ import { Storage } from './components/Storage.tsx'
 function App() {
   return (
     <>
-      <div className="flex w-full px-[15px] container-app">
+      <div className="@container flex w-full px-[15px]">
         <Storage />
       </div>
     </>

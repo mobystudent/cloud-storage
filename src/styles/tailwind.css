@@ -66,27 +66,3 @@
     font-style: normal;
     font-display: swap;
 }
-
-/* ===== Custom utilities ===== */
-@layer utilities {
-    .container-app {
-        container-type: inline-size;
-        container-name: app;
-    }
-
-    @container app (max-width: 500px) {
-        .storage {
-            padding-inline: 15px;
-        }
-
-        .providers-list {
-            grid-template-columns: 1fr;
-        }
-
-        .buttons {
-            justify-content: center;
-        }
-    }
-}
-
-/* ===== Custom Select ===== */
