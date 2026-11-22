@@ -19,10 +19,10 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
         label: 'Region Name',
         type: 'select',
         options: [
-          { value: 'us-west-oregon', label: 'US West (Oregon)' },
-          { value: 'us-north-chicago', label: 'US North (Chicago)' },
-          { value: 'us-east-richmond', label: 'US East (Richmond)' },
-          { value: 'us-south-texas', label: 'US South (Texas)' }
+          { value: 'us-west', label: 'US West (Oregon)' },
+          { value: 'us-north', label: 'US North (Chicago)' },
+          { value: 'us-east', label: 'US East (Richmond)' },
+          { value: 'us-south', label: 'US South (Texas)' }
         ]
       },
       {
@@ -66,6 +66,7 @@ export const PROVIDER_CONFIGS: Record<ProviderId, ProviderConfig> = {
       return {
         destination: {
           url: `s3://s3.${ regionName }.amazonaws.com/${ validBucketName }${ validPath ? '/' + validPath : '' }`,
+          // url: `https://${ validBucketName }.media-storage.${ regionName }.qencode.com/${ validPath ? validPath : '' }`,
           key: accessKeyId,
           secret: secretAccessKey,
           permissions: 'public-read',
